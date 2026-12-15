@@ -1,12 +1,24 @@
 import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
 import { frontendAssets } from './.figma/make/import-assets.mjs'
 
+function preserveClassicScripts(): Plugin {
+  return {
+    name: 'preserve-classic-scripts',
+    generateBundle() {
+      for (const fileName of ['app.js', 'auth.js']) {
+        this.emitFile({
+          type: 'asset',
+          fileName,
+          source: fs.readFileSync(path.resolve(__dirname, fileName), 'utf8'),
+        })
+      }
+    },
+  }
+}
 
 // Vite config — https://vitejs.dev/config/
 export default defineConfig(({ mode }) => {
@@ -20,9 +32,8 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
+preserveClassicScripts(),
 frontendAssets(),
-react(),
-      tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       figmaPublicDirSync(),
       figmaErrorOverlayReplay(),

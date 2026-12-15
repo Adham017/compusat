@@ -1,356 +1,596 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CompuSAT - IELTS balingiz va SAT Math mock test natijangiz asosida shaxsiy SAT tayyorgarlik roadmapini oling." />
-  <title>CompuSAT | SAT tayyorgarlik yo‘l xaritasi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <!-- Header -->
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="CompuSAT bosh sahifa">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M7.5 9.5L12 7L16.5 9.5V14.5L12 17L7.5 14.5V9.5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M9 12H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span class="brand-name">Compu<span class="accent">SAT</span></span>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="navLinks">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#english">English roadmap</a>
-        <a href="#math">Math mock test</a>
-        <a href="#how">Qanday ishlaydi</a>
-        <a class="btn btn-small" href="#english">Boshlash</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="CompuSAT — SAT tayyorgarligi uchun xavfsiz, shaxsiy o‘quv ilovasi."
+    />
+    <title>CompuSAT — shaxsiy SAT rejangiz</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js" defer vite-ignore></script>
+    <script src="app.js" defer vite-ignore></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Asosiy qismga o‘tish</a>
+
+    <svg class="svg-defs" aria-hidden="true">
+      <defs>
+        <filter id="liquid-edge" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".012 .028"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" />
+        </filter>
+        <symbol id="i-home" viewBox="0 0 24 24">
+          <path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z" />
+        </symbol>
+        <symbol id="i-map" viewBox="0 0 24 24">
+          <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z" />
+          <path d="M9 3v15M15 6v15" />
+        </symbol>
+        <symbol id="i-calculator" viewBox="0 0 24 24">
+          <rect x="4" y="2" width="16" height="20" rx="2" />
+          <path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4" />
+        </symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24">
+          <path d="m12 3 1.4 4.6L18 9l-4.6 1.4L12 15l-1.4-4.6L6 9l4.6-1.4Z" />
+          <path d="m19 15 .7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7Z" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5Z" />
+          <path d="M4 5.5v14A2.5 2.5 0 0 0 6.5 22H20" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="i-more" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="1" />
+          <circle cx="12" cy="12" r="1" />
+          <circle cx="19" cy="12" r="1" />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24">
+          <path d="m3 3 18 18M10.6 10.7a2 2 0 0 0 2.7 2.7M9.8 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.1 3M6.6 6.6C3.5 8.4 2 12 2 12s3.5 7 10 7a10 10 0 0 0 3.4-.6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24">
+          <path d="M5 21V4M5 5h11l-2 4 2 4H5" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="i-upload" viewBox="0 0 24 24">
+          <path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="living-bg" aria-hidden="true">
+      <span class="blob blob-one"></span>
+      <span class="blob blob-two"></span>
+      <span class="blob blob-three"></span>
+      <span class="blob blob-four"></span>
+      <span class="grain"></span>
+    </div>
+
+    <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+      <div class="auth-layout">
+        <div class="auth-intro">
+          <a class="brand" href="index.html" aria-label="CompuSAT bosh sahifasi">
+            <span class="brand-mark">C</span>
+            <span>CompuSAT</span>
+          </a>
+          <p class="eyebrow">Sizning SAT safaringiz</p>
+          <h1 id="auth-title">Maqsadingizga aniq reja bilan yeting.</h1>
+          <p>
+            Roadmap, diagnostika va kundalik mashqlar — barchasi bir sokin,
+            shaxsiy o‘quv maydonida.
+          </p>
+        </div>
+
+        <div class="auth-stage">
+          <div class="boy-wrap" id="boy-wrap" aria-label="Yashil hudili do‘stona bola">
+            <picture class="boy-replacement">
+              <source srcset="assets/boy.svg" type="image/svg+xml" />
+              <img src="assets/boy.png" alt="" />
+            </picture>
+            <svg class="boy" viewBox="0 0 280 440" role="img" aria-hidden="true">
+              <g class="boy-shadow"><ellipse cx="140" cy="420" rx="86" ry="14" /></g>
+              <g class="boy-legs">
+                <path class="jeans-shade" d="M99 287h43l-7 116H88Z" />
+                <path class="jeans" d="M142 287h41l14 116h-49Z" />
+                <path class="shoe" d="M85 396h52v21H73c0-10 4-17 12-21Z" />
+                <path class="shoe" d="M149 396h49c9 4 13 11 12 21h-61Z" />
+                <path class="sole" d="M73 413h64M149 413h61" />
+              </g>
+              <g class="boy-body">
+                <path class="hood-shadow" d="M82 171c8-29 32-44 59-44s52 15 60 44l-15 127H94Z" />
+                <path class="hoodie" d="M93 165c10-23 27-34 48-34s39 11 49 34l-8 126H99Z" />
+                <path class="hood-detail" d="M116 139c3 18 47 18 51 0M131 155l-5 49M153 155l5 49" />
+                <circle class="hood-tip" cx="126" cy="204" r="4" />
+                <circle class="hood-tip" cx="158" cy="204" r="4" />
+              </g>
+              <g class="boy-neck"><path class="skin-shade" d="M123 123h37v28c-9 9-27 9-37 0Z" /></g>
+              <g class="boy-head">
+                <path class="ear" d="M91 80c-13-2-17 23-2 28l10-4-2-22Z" />
+                <path class="ear" d="M190 80c13-2 17 23 2 28l-10-4 2-22Z" />
+                <path class="skin" d="M96 67c3-37 28-51 48-51 31 0 48 21 46 59l-5 39c-9 25-28 36-44 36-20 0-39-16-45-40Z" />
+                <g class="boy-hair">
+                  <path d="M96 76C83 43 105 7 144 7c34 0 57 23 47 66l-10-18c-26 5-49-2-63-13-3 14-10 25-22 34Z" />
+                  <path d="M111 42c17 8 43 12 70 5" />
+                </g>
+                <g class="boy-brows">
+                  <path d="M111 79c7-5 14-5 21-1M153 78c7-4 14-3 20 2" />
+                </g>
+                <g class="boy-eyes">
+                  <ellipse cx="122" cy="91" rx="5" ry="6" />
+                  <ellipse cx="163" cy="91" rx="5" ry="6" />
+                  <circle class="eye-light" cx="124" cy="89" r="1.5" />
+                  <circle class="eye-light" cx="165" cy="89" r="1.5" />
+                </g>
+                <path class="nose" d="M142 91l-3 13 7 1" />
+                <g class="boy-mouth">
+                  <path class="mouth-neutral" d="M129 119c9 4 18 4 27 0" />
+                  <path class="mouth-smile" d="M127 116c10 13 24 13 32 0" />
+                </g>
+              </g>
+              <g class="boy-arms boy-arms-crossed">
+                <path class="hoodie" d="M96 174c-25 7-35 35-26 66l17 38 25-13-17-47 31 24 17-24Z" />
+                <path class="skin" d="M105 253c19-7 40-13 58-12 12 1 11 17 0 19l-49 14Z" />
+                <path class="hood-shadow" d="M185 174c25 7 35 35 26 66l-17 38-25-13 17-47-31 24-17-24Z" />
+                <path class="skin" d="M177 253c-19-7-40-13-58-12-12 1-11 17 0 19l49 14Z" />
+              </g>
+              <g class="boy-arms boy-arms-success">
+                <path class="hoodie" d="M101 173c-22 12-27 42-19 75l20 38 24-14-17-37 11-42Z" />
+                <path class="hood-shadow" d="M183 174c19 4 28 20 26 45l-11 45-28-8 13-38-20-23Z" />
+                <path class="skin" d="M194 183c8-15 15-30 19-42 3-9 17-6 15 4l-5 20 10-4c8-3 13 8 6 13l-22 18Z" />
+              </g>
+            </svg>
+          </div>
+
+          <div class="auth-card glass spotlight" id="auth-card">
+            <div class="segmented" role="tablist" aria-label="Hisob turi">
+              <span class="segment-slider" aria-hidden="true"></span>
+              <button type="button" role="tab" aria-selected="true" data-auth-tab="login">
+                Kirish
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-auth-tab="signup">
+                Ro‘yxatdan o‘tish
+              </button>
+            </div>
+
+            <div class="auth-heading">
+              <p class="eyebrow">Xush kelibsiz</p>
+              <h2 id="auth-form-title">Davom etish uchun kiring</h2>
+              <p id="auth-form-copy">Rejangiz va natijalaringiz shu qurilmada kutmoqda.</p>
+            </div>
+
+            <form id="auth-form" novalidate>
+              <label class="field signup-only" hidden>
+                <span>Ismingiz</span>
+                <input
+                  id="auth-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  maxlength="60"
+                  placeholder="Masalan, Aziza"
+                />
+                <small class="field-error" id="name-error"></small>
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input
+                  id="auth-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  maxlength="120"
+                  required
+                  placeholder="siz@example.com"
+                />
+                <small class="field-error" id="email-error"></small>
+              </label>
+              <label class="field">
+                <span>Parol</span>
+                <span class="password-wrap">
+                  <input
+                    id="auth-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    minlength="8"
+                    maxlength="128"
+                    required
+                    placeholder="Kamida 8 ta belgi"
+                  />
+                  <button class="icon-button password-toggle" type="button" aria-label="Parolni ko‘rsatish">
+                    <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+                  </button>
+                </span>
+                <span class="strength signup-only" hidden aria-label="Parol kuchi">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <small class="field-error" id="password-error"></small>
+              </label>
+              <label class="field signup-only" hidden>
+                <span>Parolni tasdiqlang</span>
+                <span class="password-wrap">
+                  <input
+                    id="auth-confirm"
+                    name="confirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    maxlength="128"
+                    placeholder="Parolni qayta kiriting"
+                  />
+                  <button class="icon-button password-toggle" type="button" aria-label="Parolni ko‘rsatish">
+                    <svg aria-hidden="true"><use href="#i-eye"></use></svg>
+                  </button>
+                </span>
+                <small class="field-error" id="confirm-error"></small>
+              </label>
+              <p class="form-status" id="auth-status" role="alert" aria-live="polite"></p>
+              <button class="button button-primary auth-submit" type="submit">Kirish</button>
+              <button class="button button-quiet" type="button" id="guest-button">
+                Mehmon sifatida davom etish
+              </button>
+            </form>
+            <p class="privacy-note">
+              <svg aria-hidden="true"><use href="#i-lock"></use></svg>
+              Profil faqat shu qurilmada saqlanadi
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden>
+      <aside class="dock glass liquid-filter" aria-label="Asosiy navigatsiya">
+        <a class="dock-brand" href="#dashboard" data-view-link="dashboard" aria-label="CompuSAT">
+          C
+        </a>
+        <nav>
+          <span class="dock-indicator" aria-hidden="true"></span>
+          <button class="dock-item active" data-view="dashboard" aria-current="page">
+            <svg><use href="#i-home"></use></svg><span>Dashboard</span>
+          </button>
+          <button class="dock-item" data-view="roadmap">
+            <svg><use href="#i-map"></use></svg><span>Roadmap</span>
+          </button>
+          <button class="dock-item" data-view="math">
+            <svg><use href="#i-calculator"></use></svg><span>Math test</span>
+          </button>
+          <button class="dock-item" data-view="skills">
+            <svg><use href="#i-spark"></use></svg><span>Ko‘nikmalar</span>
+          </button>
+          <button class="dock-item" data-view="mistakes">
+            <svg><use href="#i-flag"></use></svg><span>Xatolar</span>
+          </button>
+          <button class="dock-item" data-view="quiz">
+            <svg><use href="#i-check"></use></svg><span>Quiz</span>
+          </button>
+          <button class="dock-item" data-view="vocabulary">
+            <svg><use href="#i-book"></use></svg><span>Lug‘at</span>
+          </button>
+          <button class="dock-item" data-view="progress">
+            <svg><use href="#i-chart"></use></svg><span>Progress</span>
+          </button>
+          <button class="dock-item" data-view="profile">
+            <svg><use href="#i-user"></use></svg><span>Profil</span>
+          </button>
+        </nav>
+      </aside>
+
+      <header class="app-header">
+        <div>
+          <p class="eyebrow" id="view-kicker">Bugungi fokus</p>
+          <h1 id="view-title">Dashboard</h1>
+        </div>
+        <div class="header-actions">
+          <button class="command-trigger" type="button" aria-label="Buyruqlar palitrasini ochish">
+            <svg><use href="#i-search"></use></svg>
+            <span>Qidirish</span><kbd>⌘ K</kbd>
+          </button>
+          <button class="icon-button theme-toggle" type="button" aria-label="Mavzuni almashtirish">
+            <svg><use href="#i-sun"></use></svg>
+          </button>
+          <button class="avatar-button" type="button" data-view="profile" aria-label="Profil">
+            <span id="avatar-initial">M</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-stage" id="main-content" tabindex="-1">
+        <section class="view active" data-view-panel="dashboard" aria-labelledby="dashboard-heading">
+          <div class="dashboard-lead">
+            <div>
+              <p class="date-label" id="today-label"></p>
+              <h2 id="dashboard-heading"><span id="greeting-name">Salom</span>, maqsadga yana bir qadam.</h2>
+              <p>Bugungi qisqa rejangiz tayyor. Eng muhim vazifadan boshlang.</p>
+            </div>
+            <button class="button button-primary" type="button" data-view="roadmap">
+              Rejani davom ettirish
+              <svg><use href="#i-chevron"></use></svg>
+            </button>
+          </div>
+
+          <div class="bento">
+            <article class="tile tile-countdown glass spotlight tilt">
+              <div class="tile-head"><span>Testgacha</span><span class="status-dot"></span></div>
+              <div class="flip-count" aria-label="Testgacha 18 kun">
+                <span>1</span><span>8</span><small>kun</small>
+              </div>
+              <p>7 dekabr, 2025 · Digital SAT</p>
+            </article>
+
+            <article class="tile tile-progress glass spotlight tilt">
+              <div class="tile-head"><span>Umumiy progress</span><span>68%</span></div>
+              <div class="progress-ring" aria-label="68 foiz bajarildi">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="49" />
+                  <circle class="ring-value" cx="60" cy="60" r="49" />
+                </svg>
+                <strong data-count="68">0</strong>
+              </div>
+              <p>Bu hafta +12% o‘sish</p>
+            </article>
+
+            <article class="tile tile-streak solid-card tilt">
+              <div class="flame" aria-hidden="true">
+                <svg viewBox="0 0 64 72">
+                  <path d="M34 3c4 15-7 18-4 29 3-6 9-9 15-8 10 13 12 27 4 37-9 12-30 11-38-2C1 43 13 27 25 17c-1 9 2 14 5 17-1-12 8-19 4-31Z" />
+                  <path d="M33 40c8 7 9 17 3 23-6 5-16 1-16-7 0-6 5-10 9-15 0 5 2 7 4 9 2-3 2-7 0-10Z" />
+                </svg>
+              </div>
+              <div><strong><span data-count="12">0</span> kun</strong><p>Eng yaxshi streak: 16 kun</p></div>
+            </article>
+
+            <article class="tile tile-tasks glass spotlight">
+              <div class="tile-head"><span>Bugungi vazifalar</span><span id="task-ratio">1 / 3</span></div>
+              <label class="task checked"><input type="checkbox" checked /><span></span><b>12 ta algebra savoli</b><small>18 daq.</small></label>
+              <label class="task"><input type="checkbox" /><span></span><b>Transitions mini quiz</b><small>10 daq.</small></label>
+              <label class="task"><input type="checkbox" /><span></span><b>20 ta yangi so‘z</b><small>15 daq.</small></label>
+            </article>
+
+            <article class="tile tile-score glass spotlight tilt">
+              <div class="tile-head"><span>Taxminiy ball</span><span class="score-change">+40</span></div>
+              <div class="score-total"><strong data-count="1240">0</strong><small>/ 1600</small></div>
+              <div class="score-gauge">
+                <span class="gauge-fill"></span>
+                <i class="benchmark rw">480</i><i class="benchmark math-benchmark">530</i>
+              </div>
+              <div class="score-split"><span>R&amp;W <b>610</b></span><span>Math <b>630</b></span></div>
+            </article>
+
+            <article class="tile tile-trend solid-card">
+              <div class="tile-head"><span>Ball trendi</span><span>6 hafta</span></div>
+              <svg class="trend-chart" viewBox="0 0 440 120" role="img" aria-label="Ball o‘sish trendi">
+                <path class="grid-line" d="M10 25H430M10 60H430M10 95H430" />
+                <path class="trend-area" d="M10 94 80 80 150 84 220 58 290 54 360 34 430 19V110H10Z" />
+                <path class="trend-line" d="M10 94 80 80 150 84 220 58 290 54 360 34 430 19" />
+                <circle cx="430" cy="19" r="5" />
+              </svg>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="roadmap" aria-labelledby="roadmap-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">8 haftalik safar</p><h2 id="roadmap-heading">SAT cho‘qqisiga yo‘l</h2><p>Har bir hafta oldingisiga tayangan holda quriladi.</p></div>
+            <div class="journey-legend"><span><i class="done"></i>Bajarildi</span><span><i class="current"></i>Hozir</span><span><i></i>Keyin</span></div>
+          </div>
+          <div class="journey-card solid-card">
+            <svg class="journey-map" viewBox="0 0 1050 520" role="img" aria-label="Sakkiz haftalik o‘quv yo‘li">
+              <path class="journey-shadow" d="M75 430C195 498 269 396 238 318S365 191 461 270s171 55 169-52S789 74 970 110" />
+              <path class="journey-path" d="M75 430C195 498 269 396 238 318S365 191 461 270s171 55 169-52S789 74 970 110" />
+              <path class="journey-done" d="M75 430C195 498 269 396 238 318S365 191 461 270" />
+              <g class="map-node done" data-week="1" tabindex="0" role="button"><circle cx="75" cy="430" r="24" /><text x="75" y="436">1</text></g>
+              <g class="map-node done" data-week="2" tabindex="0" role="button"><circle cx="238" cy="318" r="24" /><text x="238" y="324">2</text></g>
+              <g class="map-node current" data-week="3" tabindex="0" role="button"><circle cx="461" cy="270" r="29" /><text x="461" y="276">3</text></g>
+              <g class="map-node" data-week="4" tabindex="0" role="button"><circle cx="630" cy="218" r="24" /><text x="630" y="224">4</text></g>
+              <g class="map-node" data-week="5" tabindex="0" role="button"><circle cx="758" cy="132" r="24" /><text x="758" y="138">5</text></g>
+              <g class="map-node" data-week="6" tabindex="0" role="button"><circle cx="864" cy="91" r="24" /><text x="864" y="97">6</text></g>
+              <g class="map-node" data-week="7" tabindex="0" role="button"><circle cx="970" cy="110" r="24" /><text x="970" y="116">7</text></g>
+              <g class="avatar-walker" transform="translate(425 207)">
+                <circle class="avatar-head" cx="35" cy="27" r="17" />
+                <path class="avatar-hair" d="M19 27c-1-21 31-25 34-4-13 2-23-2-28-8-1 5-3 9-6 12Z" />
+                <path class="avatar-hood" d="M14 75c2-24 10-34 22-34s21 10 23 34Z" />
+                <path class="avatar-leg" d="M28 73l-5 20M45 73l7 20" />
+              </g>
+            </svg>
+            <div class="map-label label-one">Boshlanish</div>
+            <div class="map-label label-current">Grammar &amp; Algebra<br /><strong>Hozirgi hafta</strong></div>
+            <div class="map-label label-goal">Maqsad: 1400+</div>
+          </div>
+        </section>
+
+        <section class="view math-view" data-view-panel="math" aria-labelledby="math-heading">
+          <div class="math-topbar glass">
+            <div><span class="question-number">1 / 5</span><strong id="math-heading">Math diagnostika</strong></div>
+            <button class="timer" type="button" id="timer-toggle" aria-label="Taymerni yashirish">
+              <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" /><path d="M22 4a18 18 0 0 1 15 28" /></svg>
+              <span id="timer-value">12:00</span>
+            </button>
+            <div class="math-tools">
+              <button class="icon-button" type="button" id="mark-review" aria-label="Ko‘rib chiqish uchun belgilash"><svg><use href="#i-flag"></use></svg></button>
+              <a class="button button-quiet desmos-link" href="https://www.desmos.com/calculator" target="_blank" rel="noopener noreferrer">Desmos</a>
+              <a class="button button-quiet bluebook-link" href="https://bluebook.collegeboard.org/" target="_blank" rel="noopener noreferrer">Bluebook</a>
+            </div>
+          </div>
+          <div class="question-stage solid-card" id="question-stage">
+            <div class="question-copy">
+              <p class="eyebrow" id="question-domain">Algebra</p>
+              <h2 id="question-text"></h2>
+              <p id="question-support"></p>
+            </div>
+            <div class="answer-list" id="answer-list" role="radiogroup" aria-label="Javob variantlari"></div>
+            <div class="question-controls">
+              <button class="button button-quiet" type="button" id="eliminate-toggle">Variantlarni o‘chirish</button>
+              <p id="question-feedback" role="status" aria-live="polite"></p>
+              <button class="button button-primary" type="button" id="next-question">Keyingi savol</button>
+            </div>
+          </div>
+          <div class="question-nav glass" id="question-nav" aria-label="Savollar navigatsiyasi"></div>
+          <div class="math-results solid-card" id="math-results" hidden>
+            <div><p class="eyebrow">Diagnostika yakunlandi</p><h2><span id="result-score">0</span>–<span id="result-score-high">0</span></h2><p>Taxminiy SAT Math oralig‘i</p></div>
+            <div class="domain-bars">
+              <label>Algebra <span><i data-domain-bar="algebra"></i></span></label>
+              <label>Advanced Math <span><i data-domain-bar="advanced"></i></span></label>
+              <label>Geometry <span><i data-domain-bar="geometry"></i></span></label>
+            </div>
+            <div class="result-gauge" aria-label="Math balli o‘lchovi">
+              <span></span><i id="result-needle"></i><b>200</b><b>800</b>
+            </div>
+            <div class="error-review" id="error-review"></div>
+            <button class="button button-primary" type="button" id="retry-math">Qayta topshirish</button>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="skills" aria-labelledby="skills-heading">
+          <div class="section-heading"><div><p class="eyebrow">IELTS → SAT</p><h2 id="skills-heading">Ko‘nikmalar diagnostikasi</h2><p>IELTS balingizni kiriting va Reading &amp; Writing rejangizni yangilang.</p></div></div>
+          <div class="split-layout">
+            <form class="solid-card diagnostic-form" id="ielts-form">
+              <label class="field"><span>IELTS overall band</span><input id="ielts-score" type="number" min="0" max="9" step=".5" inputmode="decimal" placeholder="6.5" /></label>
+              <p id="ielts-error" class="field-error" role="alert"></p>
+              <button class="button button-primary" type="submit">Roadmap yaratish</button>
+            </form>
+            <div class="solid-card diagnostic-result" id="ielts-result">
+              <svg class="empty-illustration" viewBox="0 0 180 120" aria-hidden="true"><path d="M25 95c25-42 47-64 70-66 20-2 34 15 60 58" /><circle cx="95" cy="29" r="9" /><path d="M25 95h130M54 72l14 8 18-26" /></svg>
+              <h3>Shaxsiy reja tayyor emas</h3><p>Darajangizni kiriting — fokus mavzulari shu yerda paydo bo‘ladi.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="mistakes" aria-labelledby="mistakes-heading">
+          <div class="section-heading"><div><p class="eyebrow">Tahlil</p><h2 id="mistakes-heading">Xatolar daftari</h2><p>Xatoni yozish — uni qayta takrorlamaslikning eng qisqa yo‘li.</p></div><button class="button button-primary" type="button" id="add-mistake">Xato qo‘shish</button></div>
+          <div class="mistake-grid" id="mistake-list">
+            <article class="solid-card mistake-card"><span class="tag warning">Transitions</span><h3>“However” va “therefore” vazifasi</h3><p>Qarama-qarshilik o‘rniga natija bog‘lovchisini tanlaganman.</p><small>2 kun oldin · R&amp;W</small></article>
+            <article class="solid-card mistake-card"><span class="tag">Linear equations</span><h3>Manfiy ishorani yo‘qotish</h3><p>Tenglamaning ikki tomonini −2 ga bo‘lishda ishorani tekshirish kerak.</p><small>4 kun oldin · Math</small></article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="quiz" aria-labelledby="quiz-heading">
+          <div class="section-heading"><div><p class="eyebrow">5 daqiqalik mashq</p><h2 id="quiz-heading">Kunlik mini quiz</h2><p>Bugungi savollar algebra va matndagi dalilni topishga qaratilgan.</p></div></div>
+          <div class="quiz-card solid-card">
+            <span class="tag">Savol 1 / 3</span>
+            <h2>3(x − 2) = 15 bo‘lsa, x ning qiymati nechaga teng?</h2>
+            <div class="quiz-options">
+              <button type="button">A <span>3</span></button><button type="button">B <span>5</span></button>
+              <button type="button">C <span>7</span></button><button type="button">D <span>9</span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="vocabulary" aria-labelledby="vocabulary-heading">
+          <div class="section-heading"><div><p class="eyebrow">So‘z boyligi</p><h2 id="vocabulary-heading">Lug‘at</h2><p>Kontekst bilan o‘rganilgan so‘zlar uzoqroq esda qoladi.</p></div><button class="button button-primary" type="button" id="add-word">So‘z qo‘shish</button></div>
+          <div class="vocab-layout">
+            <article class="word-card glass spotlight"><span>Bugungi so‘z</span><h2>substantiate</h2><p class="pronunciation">/səbˈstan(t)SHēˌāt/ · verb</p><p>Dalil yoki fakt bilan tasdiqlamoq.</p><blockquote>“The author uses data to substantiate the central claim.”</blockquote><button class="button button-primary" type="button">O‘rgandim</button></article>
+            <div class="solid-card word-list"><h3>Takrorlash navbati</h3><button type="button"><span>ambiguous<small>noaniq</small></span><svg><use href="#i-chevron"></use></svg></button><button type="button"><span>concede<small>tan olmoq</small></span><svg><use href="#i-chevron"></use></svg></button><button type="button"><span>empirical<small>tajribaga asoslangan</small></span><svg><use href="#i-chevron"></use></svg></button></div>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="progress" aria-labelledby="progress-heading">
+          <div class="section-heading"><div><p class="eyebrow">Oxirgi 30 kun</p><h2 id="progress-heading">Progress tahlili</h2><p>Barqaror odatlar ball o‘sishidan oldin ko‘rinadi.</p></div></div>
+          <div class="progress-layout">
+            <article class="solid-card large-chart"><div class="tile-head"><span>Taxminiy SAT balli</span><strong>1240</strong></div><svg viewBox="0 0 720 260" role="img" aria-label="Ball o‘sishi"><path class="grid-line" d="M30 45H690M30 105H690M30 165H690M30 225H690" /><path class="trend-area" d="M30 210 130 184 230 191 330 145 430 124 530 94 690 45V235H30Z" /><path class="trend-line" d="M30 210 130 184 230 191 330 145 430 124 530 94 690 45" /></svg></article>
+            <article class="solid-card activity-card"><h3>Faollik</h3><div class="heatmap" aria-label="Oxirgi haftalardagi faollik"><i></i><i class="l1"></i><i class="l2"></i><i></i><i class="l3"></i><i class="l2"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l1"></i><i></i><i class="l2"></i><i class="l3"></i><i class="l3"></i><i class="l1"></i><i></i><i class="l2"></i><i class="l1"></i><i class="l3"></i><i class="l2"></i><i class="l1"></i></div><p>Bu oy 17 faol kun</p></article>
+          </div>
+        </section>
+
+        <section class="view" data-view-panel="profile" aria-labelledby="profile-heading">
+          <div class="section-heading"><div><p class="eyebrow">Hisob va sozlamalar</p><h2 id="profile-heading">Profil</h2><p>Ko‘rinish, ma’lumotlar va qurilma profilini boshqaring.</p></div></div>
+          <div class="settings-layout">
+            <article class="solid-card profile-card"><span class="profile-avatar" id="profile-initial">M</span><div><h3 id="profile-name">Mehmon</h3><p id="profile-email">Mahalliy profil</p></div></article>
+            <div class="solid-card settings-list">
+              <button type="button" class="setting-row theme-toggle"><span><b>Mavzu</b><small>Yorug‘ / tungi rejim</small></span><svg><use href="#i-sun"></use></svg></button>
+              <label class="setting-row"><span><b>Kamaytirilgan shaffoflik</b><small>Glass effektini o‘chirish</small></span><input type="checkbox" id="transparency-toggle" /></label>
+              <button type="button" class="setting-row" id="export-data"><span><b>Ma’lumotlarni eksport qilish</b><small>JSON nusxa yuklab olish</small></span><svg><use href="#i-upload"></use></svg></button>
+              <label class="setting-row import-row"><span><b>Ma’lumotlarni import qilish</b><small>2 MB gacha tasdiqlangan JSON</small></span><input id="import-data" type="file" accept="application/json,.json" /><svg><use href="#i-upload"></use></svg></label>
+              <button type="button" class="setting-row danger-row" id="logout-button"><span><b>Chiqish</b><small>Joriy sessiyani yakunlash</small></span><svg><use href="#i-chevron"></use></svg></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="mobile-tabs glass" aria-label="Mobil navigatsiya">
+        <button class="active" data-view="dashboard"><svg><use href="#i-home"></use></svg><span>Bosh sahifa</span></button>
+        <button data-view="roadmap"><svg><use href="#i-map"></use></svg><span>Roadmap</span></button>
+        <button data-view="math"><svg><use href="#i-calculator"></use></svg><span>Math</span></button>
+        <button data-view="progress"><svg><use href="#i-chart"></use></svg><span>Progress</span></button>
+        <button id="more-button"><svg><use href="#i-more"></use></svg><span>Ko‘proq</span></button>
       </nav>
     </div>
-  </header>
 
-  <main id="home">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Shaxsiy SAT tayyorgarlik platformasi</p>
-          <h1>SAT yo‘lingizni <span class="accent">aniq reja</span> bilan boshlang</h1>
-          <p class="hero-lead">
-            IELTS balingiz asosida SAT ingliz tili (Reading &amp; Writing) uchun roadmap oling,
-            Math bo‘limi bo‘yicha mock test topshiring va natijangizga mos yo‘l xaritasini yarating.
-          </p>
-          <div class="hero-actions">
-            <a class="btn" href="#english">English roadmap olish</a>
-            <a class="btn btn-outline" href="#math">Math testni boshlash</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num">2</span>
-              <span class="stat-label">asosiy yo‘nalish</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">10</span>
-              <span class="stat-label">savollik Math mock</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">100%</span>
-              <span class="stat-label">shaxsiy tavsiyalar</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-panel">
-          <div class="panel-card">
-            <div class="panel-top">
-              <span class="panel-badge">Sizning rejangiz</span>
-              <span class="panel-dot"></span>
-            </div>
-            <h3>Bugun boshlang, natijani o‘lchang</h3>
-            <ul class="panel-list">
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <strong>IELTS → SAT English</strong>
-                  <p>Darajangizga mos Reading &amp; Writing rejasi</p>
-                </div>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <strong>Math mock test</strong>
-                  <p>Realistik savollar bilan bilimni tekshiring</p>
-                </div>
-              </li>
-              <li>
-                <span class="check" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" fill="none"><path d="M4 10.5L8 14.5L16.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <strong>Amaliy roadmap</strong>
-                  <p>Haftalik aniq qadamlar va tavsiyalar</p>
-                </div>
-              </li>
-            </ul>
-            <div class="panel-progress">
-              <div class="progress-label">
-                <span>Tayyorgarlik yo‘li</span>
-                <span class="accent">Sizga mos</span>
-              </div>
-              <div class="progress-track"><div class="progress-fill"></div></div>
-            </div>
-          </div>
-        </div>
+    <dialog class="command-palette glass liquid-filter" id="command-palette" aria-labelledby="command-title">
+      <div class="command-search"><svg><use href="#i-search"></use></svg><input id="command-input" type="search" autocomplete="off" placeholder="Qayerga o‘tmoqchisiz?" aria-labelledby="command-title" /><kbd>Esc</kbd></div>
+      <h2 class="visually-hidden" id="command-title">Buyruqlar palitrasi</h2>
+      <div class="command-list" role="listbox"></div>
+    </dialog>
+
+    <dialog class="bottom-sheet glass liquid-filter" id="more-sheet" aria-labelledby="more-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head"><h2 id="more-title">Barcha bo‘limlar</h2><button class="icon-button dialog-close" type="button" aria-label="Yopish"><svg><use href="#i-x"></use></svg></button></div>
+      <div class="more-grid">
+        <button data-view="skills"><svg><use href="#i-spark"></use></svg><span>Ko‘nikmalar</span></button>
+        <button data-view="mistakes"><svg><use href="#i-flag"></use></svg><span>Xatolar</span></button>
+        <button data-view="quiz"><svg><use href="#i-check"></use></svg><span>Quiz</span></button>
+        <button data-view="vocabulary"><svg><use href="#i-book"></use></svg><span>Lug‘at</span></button>
+        <button data-view="profile"><svg><use href="#i-user"></use></svg><span>Profil</span></button>
       </div>
-      <div class="hero-bg-shape" aria-hidden="true"></div>
-    </section>
+    </dialog>
 
-    <!-- How it works -->
-    <section class="section section-soft" id="how">
-      <div class="container">
-        <div class="section-head section-head-center">
-          <p class="eyebrow">Qanday ishlaydi</p>
-          <h2>3 oddiy qadamda shaxsiy reja</h2>
-          <p class="section-lead">CompuSAT sizning hozirgi darajangizni hisobga olib, ortiqcha yuklamasiz aniq yo‘l xaritasini tuzadi.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num">01</div>
-            <h3>Ma'lumot kiriting</h3>
-            <p>IELTS balingizni kiriting yoki SAT Math mock testini yeching.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">02</div>
-            <h3>Natijani ko‘ring</h3>
-            <p>Tizim darajangizni tahlil qilib, kuchli va zaif tomonlarni aniqlaydi.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-num">03</div>
-            <h3>Roadmap oling</h3>
-            <p>Haftalik bosqichlar, mavzular va amaliy tavsiyalar bilan yo‘l xaritasini oling.</p>
-          </div>
-        </div>
+    <dialog class="bottom-sheet week-sheet glass liquid-filter" id="week-sheet" aria-labelledby="week-title">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-head"><div><p class="eyebrow" id="week-label">3-hafta</p><h2 id="week-title">Grammar &amp; Algebra</h2></div><button class="icon-button dialog-close" type="button" aria-label="Yopish"><svg><use href="#i-x"></use></svg></button></div>
+      <p id="week-goal">Maqsad: asosiy qoidalarni aralash savollarda ishonchli qo‘llash.</p>
+      <div class="week-meta"><span>6 soat</span><span>4 vazifa</span></div>
+      <div class="week-tasks">
+        <label class="task checked"><input type="checkbox" checked /><span></span><b>Sentence boundaries</b></label>
+        <label class="task"><input type="checkbox" /><span></span><b>Linear equations drill</b></label>
+        <label class="task"><input type="checkbox" /><span></span><b>Transitions mini test</b></label>
+        <label class="task"><input type="checkbox" /><span></span><b>Xatolarni qayta ishlash</b></label>
       </div>
-    </section>
+    </dialog>
 
-    <!-- English Roadmap -->
-    <section class="section" id="english">
-      <div class="container">
-        <div class="split-grid">
-          <div class="section-intro">
-            <p class="eyebrow">SAT English (Reading &amp; Writing)</p>
-            <h2>IELTS balingiz bo‘yicha roadmap</h2>
-            <p class="section-lead">
-              IELTS natijangiz — ingliz tilidagi hozirgi bazangizni ko‘rsatadi. Uni SAT Reading &amp; Writing
-              talablari bilan moslab, sizga mos tayyorgarlik rejasini beramiz.
-            </p>
-            <div class="info-pills">
-              <span class="pill">Reading comprehension</span>
-              <span class="pill">Grammar &amp; usage</span>
-              <span class="pill">Vocabulary in context</span>
-              <span class="pill">Time management</span>
-            </div>
-            <div class="note-card">
-              <div class="note-icon" aria-hidden="true">i</div>
-              <p><strong>Eslatma:</strong> IELTS va SAT turli testlar, shuning uchun roadmap yo‘naltiruvchi sifatida beriladi va muntazam amaliyot bilan aniqlashtiriladi.</p>
-            </div>
-          </div>
-
-          <div class="tool-card">
-            <div class="tool-card-head">
-              <h3>IELTS balini kiriting</h3>
-              <p>Umumiy IELTS band score (0–9)</p>
-            </div>
-            <form id="ieltsForm" class="form" novalidate>
-              <label class="field">
-                <span class="field-label">IELTS overall band</span>
-                <div class="input-wrap">
-                  <input type="number" id="ieltsScore" min="0" max="9" step="0.5" placeholder="Masalan: 6.5" inputmode="decimal" />
-                  <span class="input-suffix">band</span>
-                </div>
-                <span class="field-hint">0 dan 9 gacha, 0.5 qadam bilan</span>
-              </label>
-              <p class="form-error" id="ieltsError" role="alert" aria-live="polite"></p>
-              <button type="submit" class="btn btn-full">Roadmap yaratish</button>
-            </form>
-
-            <div class="quick-picks">
-              <span class="quick-label">Tez tanlash:</span>
-              <div class="quick-buttons">
-                <button type="button" class="chip" data-ielts="5.0">5.0</button>
-                <button type="button" class="chip" data-ielts="6.0">6.0</button>
-                <button type="button" class="chip" data-ielts="6.5">6.5</button>
-                <button type="button" class="chip" data-ielts="7.0">7.0</button>
-                <button type="button" class="chip" data-ielts="7.5">7.5</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- English result -->
-        <div class="result-card" id="englishResult" aria-live="polite">
-          <div class="result-empty">
-            <div class="empty-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M4 19H20M6 16V9M12 16V5M18 16V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <div>
-              <h3>Roadmap shu yerda chiqadi</h3>
-              <p>IELTS balingizni kiriting va “Roadmap yaratish” tugmasini bosing.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Math Mock Test -->
-    <section class="section section-soft" id="math">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">SAT Math</p>
-          <h2>Mock test topshiring va Math roadmap oling</h2>
-          <p class="section-lead">Qisqa mock test orqali hozirgi darajangizni aniqlang. Natijaga qarab qaysi mavzularga ko‘proq e'tibor berish kerakligini ko‘rsatamiz.</p>
-        </div>
-
-        <div class="math-layout">
-          <div class="tool-card math-card">
-            <div class="math-card-top">
-              <div>
-                <h3>SAT Math mini mock test</h3>
-                <p class="muted">10 ta savol • Algebra, funksiyalar, geometriya va ma'lumotlar tahlili</p>
-              </div>
-              <div class="test-badge" id="testBadge">Boshlanmagan</div>
-            </div>
-
-            <div class="progress-wrap">
-              <div class="progress-meta">
-                <span id="progressText">Savol 0 / 10</span>
-                <span id="progressPercent">0%</span>
-              </div>
-              <div class="progress-track progress-track-slim">
-                <div class="progress-fill progress-fill-animated" id="mathProgressBar" style="width:0%"></div>
-              </div>
-            </div>
-
-            <div id="mathTestArea" class="test-area">
-              <!-- JS renders start screen / questions / submit -->
-            </div>
-          </div>
-
-          <aside class="side-card">
-            <h3>Test haqida</h3>
-            <ul class="side-list">
-              <li>
-                <span class="side-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8V12L14.5 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </span>
-                <div>
-                  <strong>Taxminiy vaqt: 12–15 daqiqa</strong>
-                  <p>Shoshilmang, har bir savolni tushunib yeching.</p>
-                </div>
-              </li>
-              <li>
-                <span class="side-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5H19M7 12H17M9 16.5H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                </span>
-                <div>
-                  <strong>Mavzular aralash</strong>
-                  <p>Linear tenglamalar, foiz, funksiyalar, geometriya va statistika.</p>
-                </div>
-              </li>
-              <li>
-                <span class="side-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none"><path d="M12 3V21M7 7L12 3L17 7M7 17L12 21L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-                <div>
-                  <strong>Natijaga mos roadmap</strong>
-                  <p>Ballingizga qarab 4 haftalik aniq reja beriladi.</p>
-                </div>
-              </li>
-            </ul>
-            <div class="side-note">
-              <p><strong>Maslahat:</strong> Kalkulyatorsiz urinib ko‘ring — bu SAT Math ko‘nikmalarini yaxshiroq ko‘rsatadi.</p>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Math result -->
-        <div class="result-card" id="mathResult" aria-live="polite">
-          <div class="result-empty">
-            <div class="empty-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M9 7H15M9 12H15M9 17H12M7 3H17C18.1 3 19 3.9 19 5V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V5C5 3.9 5.9 3 7 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            </div>
-            <div>
-              <h3>Math natijasi shu yerda chiqadi</h3>
-              <p>Mock testni yakunlang — ball, tahlil va shaxsiy roadmap ko‘rsatiladi.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="section">
-      <div class="container">
-        <div class="cta-card">
-          <div>
-            <p class="eyebrow">Tayyormisiz?</p>
-            <h2>Bugunoq o‘z rejangizni tuzing</h2>
-            <p class="section-lead">Kichik bir qadam — aniq yo‘l xaritasining boshlanishi. IELTS balingizni kiriting yoki Math testni boshlang.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn" href="#english">IELTS bilan boshlash</a>
-            <a class="btn btn-outline" href="#math">Math test</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand brand-footer">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2L20.5 7V17L12 22L3.5 17V7L12 2Z" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M7.5 9.5L12 7L16.5 9.5V14.5L12 17L7.5 14.5V9.5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.4"/>
-              <path d="M9 12H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <span class="brand-name">Compu<span class="accent">SAT</span></span>
-        </div>
-        <p class="footer-desc">SAT tayyorgarligingiz uchun aniq, shaxsiy va amaliy yo‘l xaritasi.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Bo‘limlar</h4>
-        <ul>
-          <li><a href="#english">English roadmap</a></li>
-          <li><a href="#math">Math mock test</a></li>
-          <li><a href="#how">Qanday ishlaydi</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Eslatma</h4>
-        <p class="footer-note">Bu platforma yo‘naltiruvchi tavsiyalar beradi. Rasmiy SAT balli uchun College Board materiallari bilan mashq qilish tavsiya etiladi.</p>
-      </div>
+    <div class="toast glass" id="toast" role="status" aria-live="polite" hidden>
+      <svg><use href="#i-check"></use></svg><span></span>
     </div>
-    <div class="container footer-bottom">
-      <p>© <span id="year"></span> CompuSAT. Barcha huquqlar himoyalangan.</p>
-      <p class="footer-made">Minimalistik • Oq &amp; Yashil</p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
-</body>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+  </body>
 </html>
